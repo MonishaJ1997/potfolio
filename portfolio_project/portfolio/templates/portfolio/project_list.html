@@ -1,0 +1,18 @@
+{% extends 'portfolio/base.html' %}
+{% block content %}
+<h1>My Projects</h1>
+<ul>
+ 
+  {% for project in projects %}
+  <li>
+    <a href="{% url 'project-detail' project.pk %}">{{ project.title }}</a>
+    {% if user.is_staff %}
+      | <a href="{% url 'update-project' project.pk %}">Edit</a>
+      | <a href="{% url 'delete-project' project.pk %}">Delete</a>
+    {% endif %}
+  </li>
+{% endfor %}
+
+
+
+{% endblock %}
